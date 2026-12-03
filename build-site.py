@@ -36,11 +36,11 @@ def lecture(name, title, warmup=[], followup=[], displaytype=None):
           'href': rendered(Path('machine-learning-theory') / 'lectures' / (name + '-lecture.Rnw')),
           'warmup': warmup, 'followup': followup }
 
-def homework(name, title, due, displaytype=None):
+def homework(name, title, due=None, displaytype=None):
   assignment = {'type': 'homework', 
                 'title': title, 
                 'displaytype': displaytype,
-                'due':  due.strftime("%a, %b %d"),
+                'due':  due.strftime("%a, %b %d") if due else None,
                 'href': rendered(Path('machine-learning-theory') / 'homework' / (name + '-homework.Rnw')) }
 
   return assignment
@@ -89,7 +89,7 @@ def dayoff(title):
 
 # Describe the Syllabus
 
-from datetime import date, time, datetime
+from datetime import date, datetime
 from dateutil.rrule import rrule, WEEKLY, SU, TU, TH
 from dateutil.relativedelta import relativedelta
 
@@ -126,7 +126,7 @@ activities = [
 
   lecture('sobolev-regression', 'Sobolev Regression',
       followup=[homework('gaussian-sobolev-models', 'Gaussian Sobolev Models and Polynomial Approximation', 
-                        due=datetime.combine(startdate, time(0, 0)), displaytype='Follow Up'),
+                        displaytype='Follow Up'),
                 lecture('kernel-trick', 'The Kernel Trick', displaytype='Follow Up')]),
   lab('sobolev-regression', 'Implementing Sobolev Regression',
       followup=[lab('sobolev-rates', 'Rates of Convergence for Sobolev Regression', displaytype='Follow Up')]),

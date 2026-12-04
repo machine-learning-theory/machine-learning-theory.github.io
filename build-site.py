@@ -162,15 +162,7 @@ homeworks = {
   14: [homework('covering-numbers', 'Covering Numbers (Very Optional)', due=datetime(2027, 4, 23))]
 }
     
-def censor(day, activity):
-  endofclass = day.replace(hour=16, minute=15)
-  if day >= sunday_of_week(datetime.now()) + relativedelta(weeks=1): 
-    # if day is next week or later (i.e. after next sunday), no links
-    return activity | {'href': None, 'notebook': None, 'html': None}
-  else:
-    return activity
-
-days = daysoff | { day: censor(day,activity) for day, activity in zip(classdays, activities) }
+days = daysoff | dict(zip(classdays, activities))
 
 weeks = group_by_week(days)
 for week, options in homeworks.items():
